@@ -7,6 +7,8 @@ import Quickshell.Hyprland
 LazyLoader {
     id: root
 
+    property color color: 'transparent'
+
     function open() {
         loading = true;
     }
@@ -48,7 +50,7 @@ LazyLoader {
         implicitWidth: root.implicitWidth
 
         visible: true
-        color: 'transparent'
+        color: root.color
         // color: 'red'
 
         final readonly property alias popup: loader.popup
@@ -84,7 +86,7 @@ LazyLoader {
         HyprlandFocusGrab {
             id: grab
             active: true
-            windows: [popupWindow, root.window]
+            windows: popupWindow
             onActiveChanged: {
                 if (!active && loader.popup) {
                     loader.popup.close();

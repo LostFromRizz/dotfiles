@@ -6,7 +6,7 @@ import qs.shared
 import qs.core
 
 ViewModel {
-    id: model
+    id: viewModel
 
     readonly property alias ready: listener.ready
     readonly property alias wallpaperPath: listener.wallpaperPath
@@ -22,12 +22,23 @@ ViewModel {
         }
     }
 
+    function resolvePath(path: string): var {
+        if (!path || path.length <= 0) {
+            console.error("Invalid wallpaper path:", path);
+            return null;
+        }
+        return path;
+    }
+
     IpcHandler {
         target: "wallpaper"
 
         function set(value: string): void {
-            Preferences.setString("wallpaper", value);
-            genColors.exec(["matugen", "--quiet", "--prefer=saturation", "image", value]);
+            const path = viewModel.resolvePath(value);
+            if (path) {
+                Preferences.setString("wallpaper", value);
+                genColors.exec(["matugen", "--quiet", "--source-color-index=0", "image", value]);
+            }
         }
     }
 

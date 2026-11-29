@@ -53,24 +53,29 @@ function install_package() {
   local package="${1:-}"
   local package_path="$PWD/$package"
 
-  if ! [[ -d $package_path ]] then
+  if ! [[ -d "$package_path" ]] then
     echo "\"$package\" is not a package" >&2
     exit 1
   fi
 
   package_name=${package_name:-$package}
-  target_path="${target_path:-${default_targets[$package]:-$parent_dir}}/$package_name"
+  target_path="${target_path:-${default_targets[$package]:-$parent_dir}}"
 
 
-  echo "Installing $package to $target_path"
   if [[ $for_each == true ]]; then
     while IFS= read -r -d '' file; do
-        ln -snf $file $target_path
+      local file_name=$(basename "$file")
+      local target_file_path="$target_path/$file_name"
+      echo "Installing "$file_name" to $target_file_path"
+      ln -snf "$file" "$target_file_path"
     done < <(find "$package_path" -mindepth 1 -maxdepth 1 -print0)
     return
   fi
 
-  ln -snf $package_path $target_path
+
+  target_path="$target_path/$package_name"
+  echo "Installing $package to $target_path"
+  ln -snf "$package_path" "$target_path"
 
 
 }

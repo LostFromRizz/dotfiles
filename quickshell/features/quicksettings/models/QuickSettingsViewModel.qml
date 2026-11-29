@@ -263,6 +263,10 @@ ViewModel {
             }
             quickActionsPagedModel.sync();
         }
+
+        Component.onCompleted: {
+            onLoaded();
+        }
     }
 
     final readonly property Network connectedNetwork: NetworkService.connectedNetwork
@@ -326,7 +330,7 @@ ViewModel {
     ]
 
     required property QQC.StackView navigationStack
-    readonly property real margin: GlobalState.barBorderWidth
+    readonly property real margin: Math.max(GlobalState.barBorderWidth, 8)
     readonly property real height: Screen.height - GlobalState.barSize - margin // top + bottom
     readonly property real width: (183 * 2) + (margin * 2) + (LayoutDefaults.pageHorizontalPadding * 2)
 

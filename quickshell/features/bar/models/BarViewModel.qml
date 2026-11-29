@@ -24,6 +24,8 @@ ViewModel {
     final readonly property alias roundedCorners: listener.roundedCorners
     final readonly property alias barSize: listener.barSize
 
+    final property real opacity: 0.0
+
     final readonly property real effectiveBarSize: {
         switch (viewModel.barSize) {
         case BarViewModel.Large:
@@ -74,6 +76,9 @@ ViewModel {
     // TODO: decide whether these properties should be configurable
     final readonly property real effectiveCornerRadius: 20
     final property real effectiveBorderWidth: {
+        if (opacity <= 0.0) {
+            return 0.0;
+        }
         switch (viewModel.barSize) {
         case BarViewModel.Large:
             return 20.0;

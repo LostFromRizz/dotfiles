@@ -84,6 +84,7 @@ LazyLoader {
         WlrLayershell.namespace: "materialshell-barborder"
         WlrLayershell.layer: WlrLayer.Bottom
         exclusiveZone: root.model.effectiveBorderWidth
+        exclusionMode: exclusiveZone <= 0.0 ? ExclusionMode.Ignore : ExclusionMode.Normal
         mask: Region {}
         implicitHeight: 1
         implicitWidth: 1
@@ -126,6 +127,8 @@ LazyLoader {
         Theme.colorScheme: ThemeService.colorScheme
         Theme.themeMode: ThemeService.themeMode
 
+        final property color backgroundColor: Qt.alpha(Theme.backgroundColor, root.model.opacity)
+
         Binding {
             target: root.model
             property: "barWindow"
@@ -145,20 +148,20 @@ LazyLoader {
                 anchors.top: parent.top
                 width: parent.width
                 height: root.model.effectiveBarSize
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
             }
 
             Rectangle {
                 width: root.model.effectiveBorderWidth
                 height: parent.height - root.model.effectiveBarSize
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: root.model.effectiveBarSize
                 x: 0
             }
             RoundedCorner {
                 size: root.model.effectiveCornerRadius
                 corner: Qt.TopLeftCorner
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: root.model.effectiveBarSize
                 x: root.model.effectiveBorderWidth
             }
@@ -166,14 +169,14 @@ LazyLoader {
             Rectangle {
                 width: root.model.effectiveBorderWidth
                 height: parent.height - root.model.effectiveBarSize
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: root.model.effectiveBarSize
                 x: parent.width - root.model.effectiveBorderWidth
             }
             RoundedCorner {
                 size: root.model.effectiveCornerRadius
                 corner: Qt.TopRightCorner
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: root.model.effectiveBarSize
                 x: parent.width - root.model.effectiveBorderWidth - size
             }
@@ -182,7 +185,7 @@ LazyLoader {
                 // anchors.bottom: parent.bottom
                 width: parent.width
                 height: root.model.effectiveBorderWidth
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: parent.height - root.model.effectiveBorderWidth
                 x: 0
             }
@@ -190,14 +193,14 @@ LazyLoader {
             RoundedCorner {
                 size: root.model.effectiveCornerRadius
                 corner: Qt.BottomLeftCorner
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: parent.height - root.model.effectiveBorderWidth - size
                 x: root.model.effectiveBorderWidth
             }
             RoundedCorner {
                 size: root.model.effectiveCornerRadius
                 corner: Qt.BottomRightCorner
-                color: frame.Theme.backgroundColor
+                color: frame.backgroundColor
                 y: parent.height - root.model.effectiveBorderWidth - size
                 x: parent.width - root.model.effectiveBorderWidth - size
             }

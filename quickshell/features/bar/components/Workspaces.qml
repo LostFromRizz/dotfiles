@@ -31,6 +31,7 @@ RowLayout {
     }
 
     component ButtonDelegate: SegmentedButton {
+        elevation: 8
         required property HyprlandWorkspace modelData
         style: SegmentedButton.Filled
         text: modelData?.name ?? ""

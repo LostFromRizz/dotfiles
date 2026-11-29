@@ -5,6 +5,8 @@ import Quickshell as QS
 import QtQuick.Templates as T
 import Quickshell.Wayland
 import QtQuick
+import Material3
+import qs.services
 
 QS.Singleton {
     id: root
@@ -22,6 +24,7 @@ QS.Singleton {
 
     final property alias contentModel: container.contentModel
     final property alias overlay: container
+    final property alias window: panelWindow
     final readonly property real centerX: container.width / 2
     final readonly property real centerY: container.height / 2
     final readonly property alias region: panelWindow.mask
@@ -31,6 +34,7 @@ QS.Singleton {
         id: panelWindow
         exclusionMode: QS.ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
+
         anchors {
             top: true
             left: true
@@ -38,10 +42,23 @@ QS.Singleton {
             bottom: true
         }
 
+        Binding {
+            target: panelWindow.contentItem.Theme
+            property: "colorScheme"
+            value: ThemeService.colorScheme
+        }
+
+        Binding {
+            target: panelWindow.contentItem.Theme
+            property: "themeMode"
+            value: ThemeService.themeMode
+        }
+
         T.Container {
             id: container
             hoverEnabled: true
             anchors.fill: parent
+
             contentItem: Item {
                 anchors.fill: parent
             }

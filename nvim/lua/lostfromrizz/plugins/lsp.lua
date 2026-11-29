@@ -9,6 +9,7 @@ local M = {
   plugin_list = {
     { src = Utils.gh("mason-org/mason.nvim") },
     { src = Utils.gh("folke/ts-comments.nvim") },
+    { src = Utils.gh("/neovim/nvim-lspconfig") },
   },
 
   build = function(opts)
@@ -30,7 +31,8 @@ local M = {
         "clangd",
         "lua-language-server",
         "qmlls",
-        "kotlin-lsp"
+        "kotlin-lsp",
+        "pyright"
       }) do
         local p = mr.get_package(tool)
         if not p:is_installed() then
@@ -140,6 +142,63 @@ local M = {
       },
     })
 
+
+    vim.lsp.config("lua_ls", {
+      settings = {
+        Lua = {
+          diagnostics = {
+            globals = { "vim" }
+          },
+          workspace = {
+            checkThirdParty = false,
+            library = {
+              vim.env.VIMRUNTIME,
+            },
+          },
+          completion = {
+            callSnippet = "Replace",
+          },
+          doc = {
+            privateName = { "^_" },
+          },
+          hint = {
+            enable = true,
+            setType = false,
+            paramType = true,
+            paramName = "Disable",
+            semicolon = "Disable",
+            arrayIndex = "Disable",
+          }
+        },
+      },
+    });
+
+    local rust_anlyzer_server_status_checked = false
+
+    vim.lsp.config("rust_analyzer", {
+      handlers = {
+        ['experimental/serverStatus'] = function(_, result, ctx)
+          if result ~= nil and result.quiescent == true and not rust_anlyzer_server_status_checked then
+            for bufnr, _ in pairs(vim.lsp.get_client_by_id(ctx.client_id).attached_buffers
+            ) do
+              vim.lsp.inlay_hint.enable(false, { bufrn = bufnr })
+              vim.lsp.inlay_hint.enable(true, { bufrn = bufnr })
+            end
+            rust_anlyzer_server_status_checked = true;
+          end
+        end
+
+      }
+    });
+
+
+    vim.lsp.config("qmlls", {
+      cmd = { 'qmlls6' },
+      on_attach = function(client)
+        client.server_capabilities.semanticTokensProvider = nil
+      end
+    });
+
     vim.lsp.enable({
       "lua_ls",
       "clangd",
@@ -148,6 +207,12 @@ local M = {
       "qmlls",
       "rust_analyzer",
       "pyright",
+    })
+
+    vim.filetype.add({
+      extension = {
+        qmljs = "qmljs",
+      },
     })
   end
 }

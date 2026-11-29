@@ -3,7 +3,7 @@ import Material3
 
 FilledTonalButton {
     id: button
-
+    elevation: 8
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
     horizontalPadding: 16
     font: Theme.emphasizedTypography.labelLarge

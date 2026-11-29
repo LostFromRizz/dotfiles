@@ -1,26 +1,58 @@
+# =========================================================
+# XDG Base Directories
+# =========================================================
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 
+
+# =========================================================
+# Local Bin
+# =========================================================
+export PATH="$PATH:$HOME/.local/bin"
+
+# =========================================================
+# Dev Base Directories
+# =========================================================
+
+export DEV="$HOME/dev"
 export BUILDS="$HOME/dev/builds"
 export PROJECTS="$HOME/dev/projects"
-export DEV="$HOME/dev"
+
+
+# =========================================================
+# Android
+# =========================================================
 
 export ANDROID_HOME=$HOME/Android/Sdk
-export ANDROID_AVD_HOME=$HOME/.config/.android/avd
-export PATH=$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
+export ANDROID_AVD_HOME=$XDG_CONFIG_HOME/.android/avd
+export PATH="$PATH:$ANDROID_HOME/emulator"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
 
-export PATH=$PATH:$HOME/.local/bin
-export PATH=$PATH:$BUILDS/flutter/bin
 
-export CHROME_EXECUTABLE=$(which firefox)
+# =========================================================
+# Flutter
+# =========================================================
 
-export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
+export PATH="$PATH:$BUILDS/flutter/bin"
+export CHROME_EXECUTABLE=$(which zen-browser)
+
+
+# =========================================================
+# Editor
+# =========================================================
 
 export EDITOR='nvim'
 
-. "$HOME/.cargo/env"
+
+# =========================================================
+# Rust
+# =========================================================
+
+source "$HOME/.cargo/env"
+export CARGO_TERM_COLOR=never
 
 

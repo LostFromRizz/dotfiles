@@ -9,6 +9,7 @@ import qs.features.wallpaper
 import qs.features.osd
 import qs.services
 import qs.core
+import qs.features.search
 
 ShellRoot {
     id: root
@@ -33,4 +34,6 @@ ShellRoot {
     }
 
     SystemOverlay {}
+
+    SearchBarPopup {}
 }

@@ -45,6 +45,7 @@ ButtonGroupLayout {
         implicitHeight: group.containerHeight
         count: group.actions.length
         index: ObjectModel.index
+        elevation: 8
         contentItem: ContentItem {
             display: buttonDelegate.display
             iconName: buttonDelegate.icon.name

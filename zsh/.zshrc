@@ -5,53 +5,118 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# =========================================================
+# History
+# =========================================================
 
-# type starship_zle-keymap-select >/dev/null || \
-#   {
-#     eval "$(starship init zsh)"
-#   }
+HISTFILE="$XDG_CACHE_HOME/zsh/history"
+HISTSIZE=100000
+SAVEHIST=100000
 
-# Lines configured by zsh-newuser-install
-HISTFILE=~/.histfile
-HISTSIZE=50
-SAVEHIST=50
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_FIND_NO_DUPS
 
-# End of lines configured by zsh-newuser-install
-# The following lines were added by compinstall
-zstyle :compinstall filename '/home/harsh/.zshrc'
+# =========================================================
+# Shell behaviour
+# =========================================================
 
+setopt AUTOCD
+setopt NOBEEP
+setopt NUMERIC_GLOB_SORT  # sort file10 after file9, not after file1
+setopt AUTO_MENU MENU_COMPLETE # autocmp first menu match
+setopt NO_CASE_GLOB NO_CASE_MATCH # make cmp case insensitive
+setopt GLOBDOTS # include dotfiles
+setopt EXTENDED_GLOB # match ~ # ^
+
+# =========================================================
+# Completion
+# =========================================================
+
+# Load completion system
 autoload -Uz compinit
-compinit
 
-# alias ls='ls --color=auto'
-alias grep='grep --color=auto'
-# PS1='[\u@\h \W]\$ '
-alias ls='ls -a'
-alias icat="viu"
-alias v="nvim"
-alias py="source ~/dev/python/bin/activate"
-alias pyq="deactivate"
-alias wal="matugen -v image"
-alias penpot="~/dev/dotfiles/penpot/penpot.sh"
-alias svgtoqml="/lib/qt6/bin/svgtoqml"
-alias py="python3"
-alias cp="rsync -ah --progress"
-alias sleep="systemctl suspend"
+# Initialize completion with cached metadata file
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
+# Enable interactive completion menu selection
+zstyle ':completion:*' menu select
+
+# Make completion case-insensitive
+# Example: "doc" can complete to "Documents"
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matches upper and lower
+
+
+# =========================================================
+# Bindings
+# =========================================================
 
 bindkey -v
 bindkey "^H" backward-delete-char
 bindkey "^?" backward-delete-char
 
+
+# =========================================================
+# Aliases
+# =========================================================
+
+alias grep='grep --color=auto'
+alias paru='paru --assume-installed cargo'
+alias ls='ls -a'
+alias icat="viu"
+alias v="nvim"
+alias svgtoqml="/lib/qt6/bin/svgtoqml"
+alias py="python"
+alias cp="rsync -ah --progress"
+alias sleep="systemctl suspend"
+
+# =========================================================
+# Utility
+# =========================================================
+
+function pyenv() {
+  if [[ "$1" == "exit" ]]; then
+    deactivate
+  else
+    source "$DEV/python_env/bin/activate"
+  fi
+}
+
+function wal() {
+  local wallpaper
+  if [ -z "$1" ]; then
+    wallpaper="$(find -H ~/Pictures/Wallpapers -maxdepth 1 -type f | shuf -n 1)"
+    echo "Selected random wallpaper $wallpaper"
+  else 
+    wallpaper=$(realpath -- "$1")
+  fi
+
+  qs ipc call wallpaper set "$wallpaper"
+}
+
+function ires() {
+  identify -format "%wx%h\n" "$1"
+}
+
+function iresize() {
+  local input="$1"
+  magick "$input" -resize 1920x1080 "${input%.*}_1920x1080.${input##*.}"
+}
+
 function ecp() {
 	"$@" 2> >(tee /dev/stderr | wl-copy)
 }
 
-function csheet() {
-	cat ~/cheatsheet.txt
-}
-
 function cool() {
-	echo $1 | sudo tee /sys/devices/platform/msi-ec/cooler_boost
+  local cooler_boost="/sys/devices/platform/msi-ec/cooler_boost"
+  if [ -z "$1" ]; then
+    cat "$cooler_boost"
+  else  
+  	echo $1 | sudo tee "$cooler_boost"
+  fi
 }
 
 function shift-mode() {
@@ -60,14 +125,13 @@ function shift-mode() {
 	elif [[ "$1" == "" ]]; then
 		cat /sys/devices/platform/msi-ec/shift_mode
 	else
-		echo $1 | sudo tee /sys/devices/platform/msi-ec/shift_mode
+		echo "$1" | sudo tee /sys/devices/platform/msi-ec/shift_mode
 		echo ""
 	fi
 }
 
-function ssh-start() {	
-eval "$(ssh-agent -s)"
-ssh-add ~/lostfromrizz-git
+function ssh-start() {
+  eval "$(ssh-agent -s)"
 }
 
 function for-file() {
@@ -79,11 +143,6 @@ function for-file() {
 function update-mirrors() {
 	sudo reflector --verbose -l 20 -p https -c SG,JP --sort rate --save /etc/pacman.d/mirrorlist
 }
-
-
-fpath=(~/.zsh/completions $fpath)
-
-. $HOME/.cargo/env
 
 function cargo() {
     command cargo "$@"
@@ -119,10 +178,29 @@ EOF
     return $exit_code
 }
 
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+# =========================================================
+# Prompt
+# =========================================================
+
+
+source "$PROJECTS/powerlevel10k/powerlevel10k.zsh-theme"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+# =========================================================
+# Fzf
+# =========================================================
+
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
+
+
+# =========================================================
+# NVM
+# =========================================================
+
+# Set up Node Version Manager (nvm)
+source /usr/share/nvm/init-nvm.sh
+
+

@@ -29,7 +29,7 @@ Item {
         orientation: Qt.Vertical
 
         implicitWidth: contentWidth
-        implicitHeight: contentChildren[0].implicitHeight
+        implicitHeight: contentChildren[0]?.implicitHeight ?? 0
 
         Repeater {
             id: pageRepeater

@@ -26,10 +26,10 @@ LazyLoader {
 
         final property string source
 
-        margins.top: loader.topInset
-        margins.bottom: loader.bottomInset
-        margins.left: loader.leftInset
-        margins.right: loader.rightInset
+        // margins.top: loader.topInset
+        // margins.bottom: loader.bottomInset
+        // margins.left: loader.leftInset
+        // margins.right: loader.rightInset
 
         source: model.wallpaperPath
 
@@ -54,7 +54,7 @@ LazyLoader {
             visible: opacity > 0
             opacity: (status === Image.Ready) ? 1 : 0
             cache: false
-            smooth: false
+            smooth: true
             fillMode: Image.PreserveAspectCrop
             width: parent.width
             height: parent.height

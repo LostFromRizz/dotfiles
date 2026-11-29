@@ -1,3 +1,5 @@
+local Utils = require("lostfromrizz.utils")
+
 local function source_material_you()
   local material_you_path = os.getenv("HOME")
       .. "/.config/nvim/colors/material_you.lua"
@@ -25,7 +27,9 @@ end
 ---@type lostfromrizz.plugins.UI
 local M = {
 
-  plugin_list = {},
+  plugin_list = {
+    Utils.gh("sphamba/smear-cursor.nvim"),
+  },
 
   setup = function(ev)
     vim.api.nvim_create_autocmd("Signal", {
@@ -41,6 +45,10 @@ local M = {
     })
 
     source_material_you()
+
+    require('smear_cursor').setup({
+      -- Your options
+    })
   end
 
 }
