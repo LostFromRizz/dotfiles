@@ -12,6 +12,7 @@ Singleton {
 
     final property real barSize
     final property real barBorderWidth
+    final property QsWindow barWindow
 
     PreferencesListener {
         id: listener

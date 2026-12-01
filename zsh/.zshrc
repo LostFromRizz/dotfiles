@@ -144,6 +144,34 @@ function update-mirrors() {
 	sudo reflector --verbose -l 20 -p https -c SG,JP --sort rate --save /etc/pacman.d/mirrorlist
 }
 
+function cargo_set_build_dir() {
+  local retcode=0
+  
+  for crate in "$@"; do
+    if [ ! -d "$crate" ]; then
+        echo "Could not find crate $crate: No such directory" 
+        retcode=1
+        continue
+    fi
+
+    if [ -f "$crate/.cargo/config.toml" ]; then
+        echo "Failed to create $crate/.cargo/config.toml: File already exists"
+        retcode=1
+        continue
+    fi 
+
+    local name=$(basename "$crate")
+    mkdir -p "$crate/.cargo" 
+    cat > "$crate/.cargo/config.toml" <<EOF
+[build]
+target-dir = "$BUILDS/$name"
+EOF
+
+  done
+
+  return retcode
+}
+
 function cargo() {
     command cargo "$@"
     local exit_code=$?
@@ -182,8 +210,9 @@ EOF
 # Prompt
 # =========================================================
 
-
-source "$PROJECTS/powerlevel10k/powerlevel10k.zsh-theme"
+if [ -f "$PROJECTS/powerlevel10k/powerlevel10k.zsh-theme" ]; then
+   source "$PROJECTS/powerlevel10k/powerlevel10k.zsh-theme"
+fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -201,6 +230,8 @@ source <(fzf --zsh)
 # =========================================================
 
 # Set up Node Version Manager (nvm)
-source /usr/share/nvm/init-nvm.sh
+if [ -f /usr/share/nvm/init-nvm.sh ]; then
+   source /usr/share/nvm/init-nvm.sh
+fi
 
 

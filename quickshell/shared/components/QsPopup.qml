@@ -4,7 +4,7 @@ import Material3
 import Quickshell
 import Quickshell.Hyprland
 
-LazyLoader {
+QsAbstractPopup {
     id: root
 
     property color color: 'transparent'
@@ -15,30 +15,24 @@ LazyLoader {
 
     function close() {
         if (active) {
-            const popup = (item as QsPopupWindow).popup;
+            // qmllint disable missing-property
+            const popup = item.popup;
+            // qmllint enable missing-property
             popup.close();
         }
     }
 
     final required property QtObject window
-    final property real x
-    final property real y
 
-    final property real implicitWidth: implicitPopupWidth
-    final property real implicitHeight: implicitPopupHeight
+    default final property Component popup
 
-    final property real implicitPopupWidth
-    final property real implicitPopupHeight
-
-    default property Component popup
-
-    component: QsPopupWindow {}
-
-    component QsPopupWindow: PopupWindow {
+    component: PopupWindow {
         id: popupWindow
+
         anchor.window: root.window
         anchor.rect.x: root.x
         anchor.rect.y: root.y
+        mask: root.mask
         Binding {
             root {
                 implicitPopupWidth: popupWindow.popup?.implicitWidth ?? 0

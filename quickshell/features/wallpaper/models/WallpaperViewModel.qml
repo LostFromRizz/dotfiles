@@ -13,7 +13,7 @@ ViewModel {
 
     PreferencesListener {
         id: listener
-        property string wallpaperPath: Paths.wallpaperDir + `/fusu-meiniang.png`
+        property string wallpaperPath: Paths.wallpaperDir + `/fusu_meiniang.png`
         property bool ready
 
         function onLoaded(): void {

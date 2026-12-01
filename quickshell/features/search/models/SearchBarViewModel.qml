@@ -10,9 +10,7 @@ ViewModel {
 
     readonly property alias suggestionModel: _suggestionModel
 
-    final property ListView suggestionListView
-
-    ScriptModel {
+    ScriptModelWithCount {
         id: _suggestionModel
         values: {
             let preparedNames = DesktopEntries.applications.values.map(function (entry) {
@@ -29,47 +27,26 @@ ViewModel {
                 return r.obj.entry;
             });
         }
-        onValuesChanged: {
-            resetCurrentIndex();
-        }
 
-        function resetCurrentIndex(): void {
-            if (!viewModel.suggestionListView) {
-                return;
-            }
-
-            if (values.length > 0) {
-                viewModel.suggestionListView.currentIndex = -1;
-                viewModel.suggestionListView.incrementCurrentIndex();
-            } else {
-                viewModel.suggestionListView.currentIndex = -1;
-            }
-        }
+        // function resetCurrentIndex(): void {
+        //     if (!viewModel.suggestionListView) {
+        //         return;
+        //     }
+        //
+        //     if (values.length > 0) {
+        //         viewModel.suggestionListView.currentIndex = -1;
+        //         viewModel.suggestionListView.incrementCurrentIndex();
+        //     } else {
+        //         viewModel.suggestionListView.currentIndex = -1;
+        //     }
+        // }
     }
 
-    onSuggestionListViewChanged: {
-        _suggestionModel.resetCurrentIndex();
-    }
+    // onSuggestionListViewChanged: {
+    //     _suggestionModel.resetCurrentIndex();
+    // }
 
     signal closeSearch
-
-    function handleKeyPressed(event: KeyEvent) {
-        switch (event.key) {
-        case Qt.Key_Escape:
-            viewModel.closeSearch();
-            break;
-        case Qt.Key_Down:
-            viewModel.suggestionListView.incrementCurrentIndex();
-            break;
-        case Qt.Key_Up:
-            viewModel.suggestionListView.decrementCurrentIndex();
-            break;
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            select(_suggestionModel.values[suggestionListView.currentIndex]);
-            break;
-        }
-    }
 
     function select(entry: DesktopEntry): void {
         if (!entry) {

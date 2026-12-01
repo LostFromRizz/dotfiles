@@ -34,11 +34,11 @@ post_hook = 'pkill -SIGUSR2 ghostty'
 
 [templates.zen-userchrome]
 input_path = './templates/zen_userchrome.txt'
-output_path = '~/.config/zen/bx74o69s.Default (release)/chrome/userChrome.css'
+output_path = '~/.config/zen/iu6au4zc.Default (release)/chrome/userChrome.css'
 
 [templates.zen-usercontent]
 input_path = './templates/zen_usercontent.txt'
-output_path = '~/.config/zen/bx74o69s.Default (release)/chrome/userContent.css'
+output_path = '~/.config/zen/iu6au4zc.Default (release)/chrome/userContent.css'
 
 [templates.btop]
 input_path = './templates/btop.txt'

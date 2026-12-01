@@ -10,6 +10,7 @@ import QtQuick.Controls as QQC
 
 QsPopup {
     id: root
+
     final property int direction: QuickSettings.Right
 
     signal aboutToHide
@@ -26,7 +27,7 @@ QsPopup {
         Right
     }
 
-    ThemedPopup {
+    popup: ThemedPopup {
         id: popup
 
         final readonly property real startX: root.direction === QuickSettings.Right ? width : 0

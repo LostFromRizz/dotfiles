@@ -52,7 +52,10 @@ export EDITOR='nvim'
 # Rust
 # =========================================================
 
-source "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ]; then
+    source "$HOME/.cargo/env"
+fi
+
 export CARGO_TERM_COLOR=never
 
 
